@@ -99,6 +99,9 @@ export default function App() {
 
       {!showFavorites && loading && <p className="status">불러오는 중...</p>}
       {!showFavorites && error && <p className="status error">{error}</p>}
+      {!showFavorites && !loading && !error && tracks.length === 0 && (
+        <p className="status">검색 결과가 없어요. 다른 기분을 골라 보세요.</p>
+      )}
       {showFavorites && favorites.length === 0 && (
         <p className="status">아직 즐겨찾기한 곡이 없어요. ☆을 눌러 저장해 보세요.</p>
       )}

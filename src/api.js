@@ -7,7 +7,6 @@ export async function searchTracks(term) {
       media: 'music',
       entity: 'song',
       limit: '20',
-      country: 'KR',
     })
 
   const res = await fetch(url)
