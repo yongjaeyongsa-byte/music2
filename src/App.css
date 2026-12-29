@@ -6,50 +6,164 @@ body {
 .app {
   min-height: 100vh;
   box-sizing: border-box;
-  padding: 24px 16px 40px;
-  background: var(--bg);
-  color: var(--fg);
-  transition: background 0.6s ease, color 0.6s ease;
+  padding: 0 16px 40px;
+  background: #151515;
+  color: #f5f5f5;
 }
 
-.app header {
-  text-align: center;
-}
-
-.app h1 {
-  margin: 0 0 4px;
-}
-
-.moods {
+/* 상단 메뉴 줄 */
+.topbar {
+  position: sticky; /* 스크롤해도 맨 위에 붙어 있습니다 */
+  top: 0;
+  z-index: 15;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-wrap: wrap; /* 창이 좁으면 줄바꿈해서 ☰ 버튼이 화면 밖으로 밀리지 않게 합니다 */
+  justify-content: space-between;
+  align-items: center;
   gap: 8px;
-  margin: 20px 0;
+  margin: 0 -16px;
+  padding: 14px 20px;
+  background: #151515; /* 뒤의 내용이 비쳐 보이지 않도록 불투명하게 */
 }
 
-.mood,
-.tab {
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.brand .logo {
+  width: 28px;
+  height: 28px;
+}
+
+.nav {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-btn {
   border: none;
   border-radius: 999px;
-  padding: 8px 14px;
-  font-size: 15px;
-  cursor: pointer;
+  padding: 6px 12px;
+  font-size: 14px;
   color: inherit;
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+  cursor: pointer;
 }
 
-.mood.active,
-.tab.active {
-  background: rgba(0, 0, 0, 0.75);
-  color: #fff;
+.nav-btn.active {
+  background: #fff;
+  color: #111;
+}
+
+/* 감정별 배경이 들어가는 큰 영역 */
+.hero {
+  margin: 0 -16px;
+  padding: 24px 20px 20px;
+  background: var(--hero);
+  transition: background 0.6s ease;
+}
+
+.hero-sub {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.hero h2 {
+  margin: 6px 0 16px;
+  font-size: 24px;
+}
+
+.now-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 520px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.now-emoji {
+  font-size: 28px;
+}
+
+.now-card small {
+  display: block;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.now-card strong {
+  font-size: 18px;
+}
+
+/* 감정 선택 버튼 줄 */
+.moods {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.mood {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.mood-emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 22px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mood.active {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mood.active .mood-emoji {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+}
+
+/* 추천 음악 제목 줄 */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+
+.section-head h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.section-head small {
+  opacity: 0.7;
 }
 
 .tabs {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 16px;
+  display: none;
 }
 
 .status {
@@ -61,33 +175,53 @@ body {
   font-weight: bold;
 }
 
+/* 곡 카드를 한 줄에 여러 장 배치합니다 */
 .track-list {
   list-style: none;
   padding: 0;
   margin: 0 auto;
-  max-width: 640px;
+  max-width: 720px;
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px 12px;
 }
 
 .track {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 10px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.75);
-  color: #111;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  color: #f5f5f5;
+}
+
+.cover {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
 }
 
 .track img,
 .no-image {
-  width: 72px;
-  height: 72px;
+  width: 100%;
+  height: 100%;
   border-radius: 10px;
-  flex-shrink: 0;
   object-fit: cover;
+}
+
+.play-btn {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.play-btn:disabled {
+  background: #6b7280;
+  cursor: not-allowed;
 }
 
 .no-image {
@@ -98,49 +232,237 @@ body {
   font-size: 28px;
 }
 
-.info {
-  flex: 1;
+.track-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.track-text {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
 }
 
-.info strong,
-.info span {
+.track-text strong,
+.track-text span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.info span {
+.track-text strong {
   font-size: 14px;
-  color: #444;
 }
 
-.play {
-  align-self: flex-start;
-  margin-top: 6px;
-  border: none;
-  border-radius: 8px;
-  padding: 6px 10px;
-  background: #111;
-  color: #fff;
-  cursor: pointer;
-}
-
-.play:disabled {
-  background: #9ca3af;
-  cursor: not-allowed;
+.track-text span {
+  font-size: 12px;
+  opacity: 0.7;
 }
 
 .fav {
   border: none;
   background: none;
-  padding: 4px;
-  font-size: 28px;
-  color: #f59e0b;
+  padding: 2px;
+  font-size: 20px;
+  color: #aaa;
   cursor: pointer;
+}
+
+.fav.on {
+  color: var(--accent);
+}
+
+/* 햄버거 메뉴 */
+.menu-wrap {
+  position: relative;
+  flex-shrink: 0; /* 줄어들지 않도록 고정 */
+  margin-left: auto;
+}
+
+.burger {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+}
+
+.menu {
+  position: absolute;
+  right: 0;
+  top: 44px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  padding: 6px;
+  border-radius: 12px;
+  background: #222;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.menu button {
+  border: none;
+  background: none;
+  color: inherit;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.menu button:hover {
+  background: rgba(127, 127, 127, 0.2);
+}
+
+/* 설정 화면 */
+.settings {
+  max-width: 520px;
+  margin: 24px auto;
+}
+
+.settings h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.settings-desc {
+  margin: 0 0 16px;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.theme-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.theme-btn {
+  padding: 14px;
+  border: 1px solid rgba(127, 127, 127, 0.4);
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.theme-btn.active {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* 재생 목록: 화면 아래에 고정되어 곡을 눌러도 바로 보입니다 */
+.playlist {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  border-radius: 14px 14px 0 0;
+  background: #1f1f1f;
+  color: #f5f5f5;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* 재생 목록이 열리면 맨 아래 곡이 가려지지 않게 여백을 줍니다 */
+.app.has-playlist {
+  padding-bottom: 260px;
+}
+
+.playlist-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.playlist-head .close {
+  border: none;
+  border-radius: 8px;
+  padding: 4px 10px;
+  color: inherit;
+  background: rgba(127, 127, 127, 0.25);
+  cursor: pointer;
+}
+
+.playlist ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.pl-item {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: inherit;
+  background: none;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.pl-item span {
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.pl-item.current {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* 밝은 모드 색 덮어쓰기 */
+.app[data-theme='light'] {
+  background: #f5f5f5;
+  color: #111;
+}
+
+.app[data-theme='light'] .topbar {
+  background: #f5f5f5;
+}
+
+.app[data-theme='light'] .nav-btn,
+.app[data-theme='light'] .burger {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.app[data-theme='light'] .nav-btn.active {
+  background: #111;
+  color: #fff;
+}
+
+.app[data-theme='light'] .mood-emoji,
+.app[data-theme='light'] .mood.active {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.app[data-theme='light'] .track {
+  color: #111;
+}
+
+.app[data-theme='light'] .menu,
+.app[data-theme='light'] .playlist {
+  background: #fff;
+  color: #111;
 }
 
 footer {

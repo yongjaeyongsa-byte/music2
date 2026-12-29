@@ -23,32 +23,37 @@ export default function TrackCard({
 
   return (
     <li className="track">
-      {track.image ? (
-        <img src={track.image} alt={`${track.title} 앨범 이미지`} />
-      ) : (
-        <div className="no-image">🎵</div>
-      )}
-
-      <div className="info">
-        <strong>{track.title}</strong>
-        <span>{track.artist}</span>
+      <div className="cover">
+        {track.image ? (
+          <img src={track.image} alt={`${track.title} 앨범 이미지`} />
+        ) : (
+          <div className="no-image">🎵</div>
+        )}
+        {/* 앨범 이미지 위의 동그란 버튼이 미리 듣기 재생/멈춤입니다. */}
         <button
-          className="play"
+          className="play-btn"
           disabled={!track.previewUrl}
+          aria-label={isPlaying ? '멈춤' : '미리 듣기'}
           onClick={() => onTogglePlay(track.id)}
         >
-          {isPlaying ? '⏸ 멈춤' : '▶ 미리 듣기'}
+          {isPlaying ? '⏸' : '▶'}
         </button>
         <audio ref={audioRef} src={track.previewUrl} preload="none" onEnded={onEnded} />
       </div>
 
-      <button
-        className="fav"
-        aria-label={isFavorite ? '즐겨찾기 해제' : '즐겨찾기 추가'}
-        onClick={() => onToggleFavorite(track)}
-      >
-        {isFavorite ? '★' : '☆'}
-      </button>
+      <div className="track-meta">
+        <div className="track-text">
+          <strong>{track.title}</strong>
+          <span>{track.artist}</span>
+        </div>
+        <button
+          className={isFavorite ? 'fav on' : 'fav'}
+          aria-label={isFavorite ? '즐겨찾기 해제' : '즐겨찾기 추가'}
+          onClick={() => onToggleFavorite(track)}
+        >
+          {isFavorite ? '♥' : '♡'}
+        </button>
+      </div>
     </li>
   )
 }
